@@ -311,18 +311,14 @@ public static class Filter
     public static Image Downsample(Image img, int scale)
     {
         double radius = double.Ceiling(scale * 0.5);
-        var tmp = Filter.Box(img, (int)radius);
+        var filtered = Box(img, (int)radius);
 
         var result = new Image(img.Width / scale, img.Height / scale, img.NumChannels);
         for (int r = 0; r < result.Height; ++r)
         for (int c = 0; c < result.Width; ++c)
         for (int chan = 0; chan < result.NumChannels; ++chan)
         {
-            result[c, r, chan] = img[
-                int.Clamp(c * scale, 0, img.Width - 1),
-                int.Clamp(r * scale, 0, img.Height - 1),
-                chan
-            ];
+            result[c, r, chan] = filtered[c * scale, r * scale, chan];
         }
         return result;
     }
