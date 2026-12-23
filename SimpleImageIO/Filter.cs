@@ -217,14 +217,13 @@ public static class Filter {
     /// </summary>
     /// <param name="original">The original image. Will not be modified.</param>
     /// <param name="target">The target image the result will be written to. Has to be a different object but equal size.</param>
-    /// <param name="buffer">Can be set to null to allow automatic allocation and deallocation of the buffer. If not equal null it has to be the same size as target.</param>
-    public static void Median(Image original, Image target, Image buffer = null) {
+    public static void Median(Image original, Image target) {
         AssertCompatible(original, target);
         Median3x3(original, target);
     }
 
     /// <summary>
-    /// Applies a median filter of radius 1 (i.e., a 3x3 kernel). The two images cannot be the same.
+    /// Applies a median filter of radius 1 (i.e., a 3x3 kernel), writes output to a new image.
     /// </summary>
     /// <param name="original">The original image. Will not be modified.</param>
     public static Image Median(Image original) {
