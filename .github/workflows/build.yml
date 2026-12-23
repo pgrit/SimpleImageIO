@@ -73,6 +73,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: [ build ]
 
+    # For nuget token with trusted provider setup
+    permissions:
+      id-token: write
+      contents: read
+
     steps:
     - uses: actions/checkout@v4
 
